@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app" class="todo-container">
+        <h1 class="header">My TODO list</h1>
+        <input class="todo-input" type="text" v-model="newTask" placeholder="enter your tasks">
+        <button class="todo-button" @click="addTask">Add</button>
+
+        <p class="output-text" v-if="tasks.length===0">No task yet!!!!</p>
+        <ul>
+            <li v-for="(task,index) in tasks" :key="index">
+                <span>{{ task }}</span>
+                <button class="output-button" @click="removeTask(index)">❌</button>
+            </li>
+        </ul>
+    </div>
+
+
+    <script>
+        const todo = Vue.createApp({
+            data() {
+                return {
+                    newTask: "",
+                    tasks: []
+
+                }
+            },
+            methods: {
+                addTask() {
+                    if (this.newTask.trim() !== "") {
+                        this.tasks.push(this.newTask)
+                        this.newTask = ""
+                    }
+                },
+
+                removeTask(index) {
+                    this.tasks.splice(index, 1)
+                }
+            }
+        })
+        todo.mount('#app')
+    </script>
+</body>
+
+</html>

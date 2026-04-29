@@ -1,0 +1,71 @@
+body {
+    background: skyblue;
+    box-sizing: border-box;
+}
+
+.header {
+    background-color: red;
+    text-align: center;
+    color: white;
+}
+
+.todo-container {
+    width: 500px;
+    height: 500px;
+    margin: auto;
+    background-color: yellow;
+    /* padding: 10px; */
+    padding-top: 10px;
+    overflow: hidden;
+    overflow-y: auto;
+    border: 2px solid red;
+}
+
+.todo-input {
+    outline: 0;
+    border: 0;
+    padding: 10px;
+    font-size: 15px;
+    margin-left: 50px;
+}
+
+.todo-button {
+    outline: 0;
+    border: 0;
+    padding: 10px;
+    font-size: 15px;
+    background-color: red;
+    margin-left: 50px;
+}
+
+.todo-button:hover {
+    transform: scale(1.1);
+}
+
+.output-text {
+    margin-left: 50px;
+}
+
+.output-button {
+    outline: 0;
+    border: 0;
+}
+
+.output-button:hover {
+    transform: scale(1.1);
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-right: 130px;
+    margin-left: 10px;
+    border-bottom: 1px solid #ccc;
+    padding: 5px;
+}
+
+li span {
+    word-break: break-word;
+    flex: 1;
+}
